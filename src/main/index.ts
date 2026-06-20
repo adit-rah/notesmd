@@ -49,7 +49,7 @@ function createWindow(): void {
     height,
     minWidth: 360,
     minHeight: 420,
-    title: 'Notes',
+    title: 'notesmd',
     backgroundColor: '#ffffff',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -84,7 +84,7 @@ if (!gotLock) {
     else if (mainWindow) mainWindow.focus()
   })
 
-  // macOS: double-click a .md / `open -a Notes file.md`
+  // macOS: double-click a .md / `open -a notesmd file.md`
   app.on('open-file', (e, path) => {
     e.preventDefault()
     openFile(resolveNotePath(path))

@@ -1,4 +1,4 @@
-# Notes
+# notesmd
 
 A minimal interactive markdown viewer / notepad. Renders like GitHub, with a
 collapsible file-tree sidebar and a view/edit toggle with auto-save.
@@ -14,15 +14,15 @@ Notes live in `~/Notes` (created automatically on first launch).
 
 ## Open from the command line
 
-Build once, then link the `notes` command:
+Build once, then link the `notesmd` command:
 
 ```bash
 npm run build
-npm link               # adds a global `notes` command (npm unlink to remove)
+npm link               # adds a global `notesmd` command (npm unlink to remove)
 
-notes                  # open the app on ~/Notes
-notes ideas.md         # open ~/Notes/ideas.md (bare names live in ~/Notes)
-notes ./draft.md       # relative paths resolve against the current directory
+notesmd                # open the app on ~/Notes
+notesmd ideas.md       # open ~/Notes/ideas.md (bare names live in ~/Notes)
+notesmd ./draft.md     # relative paths resolve against the current directory
 ```
 
 A file that doesn't exist yet opens empty and is **created on first auto-save**.
@@ -30,9 +30,9 @@ A file that doesn't exist yet opens empty and is **created on first auto-save**.
 ## Build a distributable binary
 
 ```bash
-npm run dist:mac       # release/Notes-*.dmg + .app   (macOS)
-npm run dist:linux     # release/Notes-*.AppImage     (Linux)
-npm run dist:win       # release/Notes Setup *.exe     (Windows)
+npm run dist:mac       # release/notesmd-*.dmg + .app   (macOS)
+npm run dist:linux     # release/notesmd-*.AppImage     (Linux)
+npm run dist:win       # release/notesmd Setup *.exe     (Windows)
 ```
 
 Open the `.dmg`/`.app` (or AppImage / installer) to run without a terminal.
@@ -56,7 +56,7 @@ secrets to configure — it uses the built-in `GITHUB_TOKEN`.
 These builds are **unsigned**, so the OS shows a warning the first time:
 
 - **macOS:** right-click the app → **Open** → **Open** (only needed once). If it
-  says the app is "damaged", run `xattr -dr com.apple.quarantine /Applications/Notes.app`.
+  says the app is "damaged", run `xattr -dr com.apple.quarantine /Applications/notesmd.app`.
 - **Windows:** on the SmartScreen prompt, click **More info → Run anyway**.
 
 ## Usage

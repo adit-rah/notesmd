@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict'
 
-// Cross-platform launcher for the Notes app.
-// `notes <file.md>` opens the file (bare names resolve inside ~/Notes,
+// Cross-platform launcher for the notesmd app.
+// `notesmd <file.md>` opens the file (bare names resolve inside ~/Notes,
 // relative paths against the current directory). With no arg it opens ~/Notes.
 const { spawn } = require('child_process')
 const path = require('path')
@@ -12,7 +12,7 @@ const pkgRoot = path.resolve(__dirname, '..')
 const builtMain = path.join(pkgRoot, 'out', 'main', 'index.js')
 
 if (!fs.existsSync(builtMain)) {
-  console.error('Notes is not built yet. Run `npm run build` in ' + pkgRoot)
+  console.error('notesmd is not built yet. Run `npm run build` in ' + pkgRoot)
   process.exit(1)
 }
 

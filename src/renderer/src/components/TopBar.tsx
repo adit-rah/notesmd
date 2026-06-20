@@ -28,7 +28,7 @@ export default function TopBar({
       >
         ☰
       </button>
-      <span className="topbar-title">{fileName ?? 'Notes'}</span>
+      <span className="topbar-title">{fileName ?? 'notesmd'}</span>
       <span className="topbar-spacer" />
       {mode === 'edit' && (
         <span className={'save-status ' + saveStatus}>

@@ -204,8 +204,46 @@ body {
   padding: 0;
 }
 
+/* Readability padding inside the full-bleed canvas — no gutters/margins. */
 .viewer {
-  padding: 20px 0 48px;
+  padding: 24px 32px 48px;
+}
+
+/* Interactive task-list checkboxes (enabled in JS). */
+.markdown-body .task-list-item input[type='checkbox'] {
+  cursor: pointer;
+}
+
+/* Hover-revealed copy button on code blocks, GitHub-style. */
+.markdown-body pre {
+  position: relative;
+}
+
+.markdown-body pre .copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--fg-default);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s ease-in-out;
+}
+
+.markdown-body pre:hover .copy-btn,
+.markdown-body pre .copy-btn:focus {
+  opacity: 1;
+}
+
+.markdown-body pre .copy-btn:hover {
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
 }
 
 .empty-state {
@@ -230,7 +268,7 @@ body {
   width: 100%;
   min-height: calc(100vh - 48px);
   border: none;
-  padding: 20px 16px 48px;
+  padding: 24px 32px 48px;
   outline: none;
   resize: none;
   color: var(--fg-default);

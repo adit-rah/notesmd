@@ -4,6 +4,7 @@ import TopBar from './components/TopBar'
 import Sidebar from './components/Sidebar'
 import Viewer from './components/Viewer'
 import Editor from './components/Editor'
+import { toggleTask } from './lib/markdown'
 
 type SaveStatus = 'idle' | 'saving' | 'saved'
 
@@ -64,6 +65,13 @@ export default function App() {
     setContent(value)
   }, [])
 
+  // Checking a task box in view mode rewrites the source marker and auto-saves.
+  const onToggleTask = useCallback((index: number, checked: boolean) => {
+    if (!currentPath) return
+    dirtyRef.current = true
+    setContent((md) => toggleTask(md, index, checked))
+  }, [currentPath])
+
   return (
     <div className="app">
       <TopBar
@@ -82,12 +90,12 @@ export default function App() {
         <div className="main">
           {currentPath === null ? (
             <div className="empty-state">
-              <p>Open a note from the sidebar, or run <code>notes &lt;file.md&gt;</code>.</p>
+              <p>Open a note from the sidebar, or run <code>notesmd &lt;file.md&gt;</code>.</p>
             </div>
           ) : (
             <div className="content">
               {mode === 'view' ? (
-                <Viewer content={content} />
+                <Viewer content={content} onToggleTask={onToggleTask} />
               ) : (
                 <Editor content={content} onChange={onEdit} />
               )}

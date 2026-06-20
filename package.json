@@ -1,11 +1,11 @@
 {
-  "name": "notes",
+  "name": "notesmd",
   "version": "1.0.0",
   "description": "Minimal interactive markdown viewer / notepad",
   "author": "aditrahman",
   "main": "./out/main/index.js",
   "bin": {
-    "notes": "./bin/notes.js"
+    "notesmd": "./bin/notesmd.js"
   },
   "scripts": {
     "dev": "electron-vite dev",
@@ -36,8 +36,8 @@
     "vite": "^6.1.0"
   },
   "build": {
-    "appId": "com.notes.app",
-    "productName": "Notes",
+    "appId": "com.notesmd.app",
+    "productName": "notesmd",
     "directories": {
       "output": "release"
     },
